@@ -1,11 +1,26 @@
-# STL-PI Motion Planner
+# STL PI Motion Planner
 
-This repository contains the code for the STL-PI Motion Planner, a novel approach to solving optimal control problems using Signal Temporal Logic (STL) cost functions.
+The STL PI Motion Planner is a framework designed to efficiently solve optimal control problems with Signal Temporal 
+Logic (STL) cost functions. STL is commonly used to specify desired behaviors in dynamic systems because it allows for 
+clear, modular, and flexible spatio-temporal specifications. Traditional optimization methods often struggle with 
+STL-based problems due to scaling issues and nondifferentiable terms. This planner introduces a novel sampling-based 
+method utilizing model predictive path integral control to overcome these challenges. This repository contains the 
+implementation of the STL-PI planner as well as several state-of-the-art solvers.
 
-## Paper Submission
+---
+## Installation
 
-Our paper on the STL-PI Motion Planner has been submitted to the IEEE International Conference on Robotics and Automation (ICRA) 2025. We will make the full code and documentation publicly available here after the paper is accepted.
+1. Create a new conda environment, e.g.,  `conda create -n stl_pi_planner python=3.8`. Activate this environment.
+2. This project requires `libstdcxx-ng=13.2.0` from the `conda-forge` channel. Please ensure it is installed in your Conda environment: 
+`conda install -c conda-forge libstdcxx-ng=13.2.0`
+3. Install some C++ dependencies:
+    * `sudo apt-get update`
+    * `sudo apt-get install build-essential libomp-dev libeigen3-dev pybind11-dev ffmpeg`
+4. Install the package: `pip install .` You can also run `pip install -v .` to print debug information.
 
-## Coming Soon
-
-Stay tuned for updates! The code and additional resources will be released upon acceptance of the paper.
+---
+## Run the motion planner
+You can run the following scrips:
+* `run_problem`: Runs a problem
+* `compare_solvers`: Performs a numerical solver comparison
+* `parameter_optimization`: Runs a parameter optimization for all solvers
